@@ -2,9 +2,10 @@ const { Router } = require('express');
 const generateContent = require('../gemini/gemini'); 
 
 const askrouter = Router();
-askrouter.get('/',(res,req)=>{
-    console.log("hello")
-})
+askrouter.get('/', (req, res) => {
+    console.log("hello");
+    res.send('ask router is up');
+});
 
 askrouter.post('/', async (req, res) => {
     
@@ -22,7 +23,8 @@ askrouter.post('/', async (req, res) => {
 
     } catch (error) {
         console.error("Error generating agreement:", error);
-        res.status(500).json({ error: "An error occurred while generating the agreement." });
+        // Provide a clearer client-facing message without leaking sensitive details
+        res.status(502).json({ error: "AI service unavailable. Check server API key or quota." });
     }
 });
 
